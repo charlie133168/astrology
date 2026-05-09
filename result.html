@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Free Birth Chart Reading</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --color-beige: #F9F5F1;
+      --color-milktea: #E8D9CF;
+      --color-pink: #F4EAE8;
+      --color-green: #E6F0EA;
+    }
+  </style>
+</head>
+<body class="bg-[var(--color-beige)] font-sans text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-[var(--color-milktea)] shadow-md">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold">Warm Astrology Healing</h1>
+      <nav>
+        <ul class="flex space-x-4">
+          <li><a href="index.html" class="hover:text-pink-400">Home</a></li>
+          <li><a href="about.html" class="hover:text-pink-400">About</a></li>
+          <li><a href="services.html" class="hover:text-pink-400">Services</a></li>
+          <li><a href="form.html" class="hover:text-pink-400">Free Reading</a></li>
+          <li><a href="blog.html" class="hover:text-pink-400">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Result Section -->
+  <section class="container mx-auto py-12">
+    <h2 class="text-3xl font-bold mb-6 text-center">Your Free Birth Chart Reading</h2>
+    <div class="bg-[var(--color-pink)] p-8 rounded-xl shadow-md max-w-3xl mx-auto space-y-6">
+      <p class="text-lg">Hello <span id="userName">User</span>,</p>
+      <p class="text-lg">Based on the birth information you provided, here is a brief insight into your personality and emotional tendencies:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Personality:</strong> Insightful, empathetic, and reflective. You are naturally drawn to understanding emotions and human behavior.</li>
+        <li><strong>Emotional Traits:</strong> Sensitive, caring, and intuitive. Be mindful of absorbing others' energies.</li>
+        <li><strong>Growth Opportunities:</strong> Focus on self-care, emotional boundaries, and mindfulness practices.</li>
+      </ul>
+      <p class="text-lg">For a full detailed reading and personalized guidance, you can upgrade to our <a href="services.html" class="underline text-[var(--color-beige)] hover:text-white">deep birth chart consultation</a>.</p>
+      <button id="goBack" class="bg-[var(--color-beige)] text-[var(--color-pink)] py-2 px-4 rounded hover:shadow-lg transition">Back to Form</button>
+    </div>
+  </section>
+
+  <script>
+    // Example: Fetch user name from URL params or storage (can be expanded for real data)
+    const urlParams = new URLSearchParams(window.location.search);
+    const userName = urlParams.get('name') || 'User';
+    document.getElementById('userName').textContent = userName;
+
+    document.getElementById('goBack').addEventListener('click', () => {
+      window.location.href = 'form.html';
+    });
+  </script>
+
+  <!-- Footer -->
+  <footer class="bg-[var(--color-milktea)] py-6 text-center text-gray-600">
+    &copy; 2026 Warm Astrology Healing | <a href="about.html" class="hover:text-pink-400">About</a>
+  </footer>
+
+</body>
+</html>

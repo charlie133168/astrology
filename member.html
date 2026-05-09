@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Center - Astrology</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --color-beige: #F9F5F1;
+      --color-milktea: #E8D9CF;
+      --color-pink: #F4EAE8;
+      --color-green: #E6F0EA;
+    }
+  </style>
+</head>
+<body class="bg-[var(--color-beige)] font-sans text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-[var(--color-milktea)] shadow-md">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold">Warm Astrology Healing</h1>
+      <nav>
+        <ul class="flex space-x-4">
+          <li><a href="index.html" class="hover:text-pink-400">Home</a></li>
+          <li><a href="about.html" class="hover:text-pink-400">About</a></li>
+          <li><a href="services.html" class="hover:text-pink-400">Courses</a></li>
+          <li><a href="form.html" class="hover:text-pink-400">Free Reading</a></li>
+          <li><a href="blog.html" class="hover:text-pink-400">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Member Center -->
+  <section class="container mx-auto py-12 max-w-4xl">
+    <h2 class="text-3xl font-bold mb-8 text-center">Member Center</h2>
+    <div class="bg-[var(--color-pink)] p-8 rounded-xl shadow-md space-y-6">
+      <h3 class="text-xl font-semibold">Hello, <span id="memberName">Member</span>!</h3>
+      <p>Here you can access your purchased courses, previous birth chart readings, and membership benefits.</p>
+
+      <div class="space-y-4">
+        <div class="bg-[var(--color-milktea)] p-4 rounded shadow hover:shadow-lg transition">
+          <h4 class="font-semibold">Emotional Management Course</h4>
+          <p>Status: Completed</p>
+        </div>
+        <div class="bg-[var(--color-milktea)] p-4 rounded shadow hover:shadow-lg transition">
+          <h4 class="font-semibold">Relationship Healing Course</h4>
+          <p>Status: In Progress</p>
+        </div>
+        <div class="bg-[var(--color-milktea)] p-4 rounded shadow hover:shadow-lg transition">
+          <h4 class="font-semibold">Personal Growth Reading</h4>
+          <p>Status: Available</p>
+        </div>
+      </div>
+
+      <p class="mt-6">Upgrade your membership to access exclusive content and live sessions.</p>
+      <a href="payment.html" class="bg-[var(--color-beige)] text-[var(--color-pink)] py-2 px-6 rounded hover:shadow-lg transition inline-block">Upgrade Membership</a>
+    </div>
+  </section>
+
+  <script>
+    // Example: Fetch member name from session storage or API
+    const memberName = sessionStorage.getItem('memberName') || 'Member';
+    document.getElementById('memberName').textContent = memberName;
+  </script>
+
+  <!-- Footer -->
+  <footer class="bg-[var(--color-milktea)] py-6 text-center text-gray-600">
+    &copy; 2026 Warm Astrology Healing | <a href="about.html" class="hover:text-pink-400">About</a>
+  </footer>
+
+</body>
+</html>

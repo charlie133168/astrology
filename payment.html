@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - Astrology Courses</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --color-beige: #F9F5F1;
+      --color-milktea: #E8D9CF;
+      --color-pink: #F4EAE8;
+      --color-green: #E6F0EA;
+    }
+  </style>
+</head>
+<body class="bg-[var(--color-beige)] font-sans text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-[var(--color-milktea)] shadow-md">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold">Warm Astrology Healing</h1>
+      <nav>
+        <ul class="flex space-x-4">
+          <li><a href="index.html" class="hover:text-pink-400">Home</a></li>
+          <li><a href="about.html" class="hover:text-pink-400">About</a></li>
+          <li><a href="services.html" class="hover:text-pink-400">Courses</a></li>
+          <li><a href="form.html" class="hover:text-pink-400">Free Reading</a></li>
+          <li><a href="blog.html" class="hover:text-pink-400">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Payment Section -->
+  <section class="container mx-auto py-12 max-w-lg">
+    <h2 class="text-3xl font-bold mb-6 text-center">Secure Payment</h2>
+    <p class="mb-4 text-center">Complete your purchase using Stripe. Payment is safe and instant.</p>
+
+    <!-- Example Stripe Button -->
+    <div class="bg-[var(--color-pink)] p-6 rounded-xl shadow-md text-center">
+      <h3 class="text-xl font-semibold mb-4">Course Payment</h3>
+      <p class="mb-4 font-semibold">Price: $29</p>
+      <button id="checkoutButton" class="bg-[var(--color-beige)] text-[var(--color-pink)] py-2 px-6 rounded hover:shadow-lg transition">Pay with Stripe</button>
+    </div>
+  </section>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    const stripe = Stripe('pk_test_XXXXXXXXXXXXXXXXXXXX'); // Replace with your Stripe public key
+
+    document.getElementById('checkoutButton').addEventListener('click', () => {
+      // Redirect to checkout session (requires backend endpoint /create-checkout-session)
+      fetch('/create-checkout-session', { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+          return stripe.redirectToCheckout({ sessionId: data.id });
+        })
+        .then(result => {
+          if(result.error) {
+            alert(result.error.message);
+          }
+        })
+        .catch(err => console.error(err));
+    });
+  </script>
+
+  <!-- Footer -->
+  <footer class="bg-[var(--color-milktea)] py-6 text-center text-gray-600">
+    &copy; 2026 Warm Astrology Healing | <a href="about.html" class="hover:text-pink-400">About</a>
+  </footer>
+
+</body>
+</html>
